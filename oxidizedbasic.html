@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OxidizedBASIC — a fast, memory-safe classic BASIC programming suite in Rust by Kevin DeKorte.">
+    <title>OxidizedBASIC — Kevin DeKorte</title>
+    <link rel="canonical" href="https://kdekorte.github.io/oxidizedbasic.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9617520842418047" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="detail-hero">
+        <div class="detail-hero-inner">
+            <a class="back-link" href="index.html">← Back to Projects</a>
+            <img class="detail-icon" src="images/oxidizedbasic/icon.png" alt="OxidizedBASIC icon" loading="lazy">
+            <h1>OxidizedBASIC</h1>
+            <a class="btn btn-ghost" href="https://github.com/kdekorte/OxidizedBASIC" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="description" class="section">
+            <div class="section-head">
+                <span class="section-index">01</span>
+                <h2>Description</h2>
+            </div>
+            <p class="lead">A fast, memory-safe classic BASIC programming suite written entirely in Rust — a visual IDE with a form designer and debugger, a GPUI form runtime, and a Cranelift JIT for hot loops.</p>
+            <p class="lead">OxidizedBASIC (oxbasic) aims at Visual Basic 6.0 / classic VBA compatibility: design forms in the IDE, write event-driven BASIC behind them, and run them in a real OS window. Every keyword is listed in <code>docs/keywords.md</code>, every control member in <code>docs/controls.md</code>, and the JIT design in <code>docs/jit.md</code>.</p>
+        </section>
+
+        <section id="screenshots" class="section">
+            <div class="section-head">
+                <span class="section-index">02</span>
+                <h2>Screenshots</h2>
+            </div>
+            <div class="screenshots gallery">
+                <figure class="screenshot">
+                    <img src="images/oxidizedbasic/ide-screenshot.png" alt="The OxidizedBASIC IDE running the showcase project: the form designer with Form1 and its controls, the toolbox on the left, the project and properties on the right, and the Immediate pane below" loading="lazy" width="2360" height="1520">
+                    <figcaption>The IDE with the showcase project: the designer (Form1 with its controls), the toolbox on the left, the project and properties on the right, and the Immediate pane below.</figcaption>
+                </figure>
+                <figure class="screenshot">
+                    <img src="images/oxidizedbasic/mandelbrot-fractal.png" alt="A Mandelbrot fractal rendered by an OxidizedBASIC program, drawn pixel by pixel with PSet" loading="lazy" width="1604" height="1460">
+                    <figcaption>The Mandelbrot fractal example, drawn pixel by pixel with <code>PSet</code>.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="section-head">
+                <span class="section-index">03</span>
+                <h2>Features</h2>
+            </div>
+            <ul class="feature-list">
+                <li><strong>Visual IDE</strong> — a form designer with a toolbox and property inspector, a code editor with find and replace, and the Immediate pane.</li>
+                <li><strong>Form runtime</strong> — <em>Run</em> opens the form in its own OS window, built on GPUI, with the full VB event model: mouse, keys, focus, <code>Change</code>, <code>Timer</code>, and the form's <code>Load</code> through <code>Unload</code>.</li>
+                <li><strong>VB6-style controls</strong> — buttons, labels, text boxes, list and combo boxes, pictures, images, timers, and more, with control arrays (<code>Load</code>/<code>Unload</code>) and VB error codes.</li>
+                <li><strong>Debugger</strong> — breakpoints, step-over, step-into (F8), and watch, with classic <code>On Error</code>, <code>Resume</code>, and <code>Resume Next</code>.</li>
+                <li><strong>Cranelift JIT</strong> — hot loops are compiled to native code for speed; statements the JIT doesn't cover yet fall back to the interpreter.</li>
+                <li><strong>Memory-safe Rust</strong> — written entirely in Rust, per the project's technical specification.</li>
+            </ul>
+        </section>
+
+        <section id="install" class="section">
+            <div class="section-head">
+                <span class="section-index">04</span>
+                <h2>Getting Started</h2>
+            </div>
+            <p>On macOS, install the latest release with <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>:</p>
+<pre><code>brew tap kdekorte/oxidizedbasic https://github.com/kdekorte/OxidizedBASIC
+brew trust kdekorte/oxidizedbasic
+brew install --cask kdekorte/oxidizedbasic/oxidizedbasic</code></pre>
+            <p>To build from source you need Rust and Cargo; clone the repository and run <code>cargo build --release</code>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-nav" aria-label="Site">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="https://github.com/kdekorte" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/kevin-dekorte-9445943" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <p>&copy; 2026 Kevin DeKorte</p>
+        <p class="footer-sub">Built with a love for clean code.</p>
+    </footer>
+    <script src="gallery.js" defer></script>
+</body>
+</html>
