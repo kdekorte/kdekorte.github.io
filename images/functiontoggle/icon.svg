@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">FunctionToggle</title>
+  <desc id="desc">F and Fn keyboard keycaps representing function-key mode switching.</desc>
+  <defs>
+    <linearGradient id="key" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#253758"/>
+      <stop offset="1" stop-color="#141e34"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ea8fe"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="31" width="137" height="137" rx="30" fill="url(#key)" stroke="#6ea8fe" stroke-opacity=".7" stroke-width="4"/>
+  <rect x="96" y="104" width="137" height="121" rx="28" fill="url(#key)" stroke="#a78bfa" stroke-opacity=".8" stroke-width="4"/>
+  <text x="92" y="125" text-anchor="middle" dominant-baseline="middle" fill="url(#accent)" font-family="system-ui, sans-serif" font-size="79" font-weight="700">F</text>
+  <text x="164" y="166" text-anchor="middle" dominant-baseline="middle" fill="#e6edf7" font-family="system-ui, sans-serif" font-size="42" font-weight="700">Fn</text>
+</svg>

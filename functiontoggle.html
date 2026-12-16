@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FunctionToggle — a macOS menu-bar app for switching function-key behavior by Kevin DeKorte.">
+    <title>FunctionToggle — Kevin DeKorte</title>
+    <link rel="canonical" href="https://kdekorte.github.io/functiontoggle.html">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9617520842418047" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="detail-hero">
+        <div class="detail-hero-inner">
+            <a class="back-link" href="index.html">← Back to Projects</a>
+            <img class="detail-icon" src="images/functiontoggle/icon.svg" alt="FunctionToggle F and Fn keycap icon" loading="lazy">
+            <h1>FunctionToggle</h1>
+            <a class="btn btn-ghost" href="https://github.com/kdekorte/FunctionToggle" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="description" class="section">
+            <div class="section-head">
+                <span class="section-index">01</span>
+                <h2>Description</h2>
+            </div>
+            <p class="lead">FunctionToggle is a macOS menu-bar app that switches the default behavior of the keyboard's top-row function keys. Choose standard F1–F12 keys, or use the keys' printed brightness, media, and volume actions by default.</p>
+            <p class="lead">Click the menu-bar keycap to toggle modes. The app checks the live mode regularly, so its icon and menu stay in sync if you change the setting elsewhere. Hold Fn/Globe to use the alternate behavior.</p>
+        </section>
+
+        <section id="features" class="section">
+            <div class="section-head">
+                <span class="section-index">02</span>
+                <h2>Features</h2>
+            </div>
+            <ul class="feature-list">
+                <li><strong>One-click toggle</strong> — switch between standard F1–F12 keys and the top row's special-key actions.</li>
+                <li><strong>Live mode indicator</strong> — the menu-bar keycap reflects the active mode and updates when another tool or System Settings changes it.</li>
+                <li><strong>Menu controls</strong> — right-click to see the checked mode or quit the app.</li>
+                <li><strong>No extra permissions</strong> — the app does not open System Settings or request Accessibility or Automation access.</li>
+            </ul>
+        </section>
+
+        <section id="install" class="section">
+            <div class="section-head">
+                <span class="section-index">03</span>
+                <h2>Getting Started</h2>
+            </div>
+            <p>FunctionToggle requires macOS 13 or later and Xcode Command Line Tools or Xcode, including <code>swiftc</code>, <code>iconutil</code>, and <code>codesign</code>. From the project directory, build and launch with:</p>
+<pre><code>make       # Build FunctionToggle.app
+make run   # Build if needed, then open the app</code></pre>
+            <p>The build creates <code>build/FunctionToggle.app</code> and applies an ad-hoc code signature. The app is not Developer ID signed or notarized. After rebuilding while it is open, quit the existing app and open the rebuilt bundle.</p>
+        </section>
+
+        <section id="notes" class="section">
+            <div class="section-head">
+                <span class="section-index">04</span>
+                <h2>Implementation Notes</h2>
+            </div>
+            <p>To change the active mode, FunctionToggle reads and updates the live HID function-key setting, verifies the new value, saves the corresponding preference, and posts the function-key change notification. Its separate diagnostic tools can compare saved and live mode or observe F-key events.</p>
+            <p>The live IOKit parameter API is deprecated, and the preference and notification interfaces used here are undocumented integration points. Behavior may vary across future macOS releases, keyboard models, or managed-device policies.</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-nav" aria-label="Site">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="https://github.com/kdekorte" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/kevin-dekorte-9445943" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <p>&copy; 2026 Kevin DeKorte</p>
+        <p class="footer-sub">Built with a love for clean code.</p>
+    </footer>
+</body>
+</html>
