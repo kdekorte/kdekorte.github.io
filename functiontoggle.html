@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FunctionToggle — a macOS menu-bar app for switching function-key behavior by Kevin DeKorte.">
+    <meta name="description" content="FunctionToggle — a macOS menu-bar app for switching function-key behavior globally or per app by Kevin DeKorte.">
     <title>FunctionToggle — Kevin DeKorte</title>
     <link rel="canonical" href="https://kdekorte.github.io/functiontoggle.html">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9617520842418047" crossorigin="anonymous"></script>
@@ -18,7 +18,7 @@
     <header class="detail-hero">
         <div class="detail-hero-inner">
             <a class="back-link" href="index.html">← Back to Projects</a>
-            <img class="detail-icon" src="images/functiontoggle/icon.svg" alt="FunctionToggle F and Fn keycap icon" loading="lazy">
+            <img class="detail-icon" src="images/functiontoggle/icon.png" alt="FunctionToggle app icon showing a keyboard with highlighted Fn and mode-switch keys" loading="lazy" width="512" height="512">
             <h1>FunctionToggle</h1>
             <a class="btn btn-ghost" href="https://github.com/kdekorte/FunctionToggle" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
@@ -30,40 +30,56 @@
                 <span class="section-index">01</span>
                 <h2>Description</h2>
             </div>
-            <p class="lead">FunctionToggle is a macOS menu-bar app that switches the default behavior of the keyboard's top-row function keys. Choose standard F1–F12 keys, or use the keys' printed brightness, media, and volume actions by default.</p>
-            <p class="lead">Click the menu-bar keycap to toggle modes. The app checks the live mode regularly, so its icon and menu stay in sync if you change the setting elsewhere. Hold Fn/Globe to use the alternate behavior.</p>
+            <p class="lead">FunctionToggle is a macOS menu-bar app that switches the keyboard's top-row function keys between standard F1–F12 keys and their printed brightness, media, and volume actions. Set a default mode for every app, then add exceptions for individual apps.</p>
+            <p class="lead">The keycap in the menu bar always reflects the live mode. FunctionToggle applies an app's saved preference when you switch apps and checks the live setting every second, so it stays in sync with changes made elsewhere. Hold Fn/Globe to use the alternate behavior.</p>
+        </section>
+
+        <section id="screenshots" class="section">
+            <div class="section-head">
+                <span class="section-index">02</span>
+                <h2>Screenshot</h2>
+            </div>
+            <figure class="screenshot">
+                <img src="images/functiontoggle/screenshot.png" alt="FunctionToggle right-click menu showing live mode, default mode, active app, other running apps, and saved app preferences" loading="lazy" width="1342" height="1026">
+                <figcaption>The native menu shows the current live mode alongside default and app-specific function-key preferences.</figcaption>
+            </figure>
         </section>
 
         <section id="features" class="section">
             <div class="section-head">
-                <span class="section-index">02</span>
+                <span class="section-index">03</span>
                 <h2>Features</h2>
             </div>
             <ul class="feature-list">
-                <li><strong>One-click toggle</strong> — switch between standard F1–F12 keys and the top row's special-key actions.</li>
-                <li><strong>Live mode indicator</strong> — the menu-bar keycap reflects the active mode and updates when another tool or System Settings changes it.</li>
-                <li><strong>Menu controls</strong> — right-click to see the checked mode or quit the app.</li>
+                <li><strong>Global and per-app modes</strong> — choose a default mode, then override it for the active app, other running apps, or saved app preferences.</li>
+                <li><strong>Context-aware toggle</strong> — left-click toggles the active app's existing override; otherwise, it toggles the default mode without creating a new override.</li>
+                <li><strong>Live mode indicator</strong> — the Fn, Globe, or unavailable-state keycap reflects the active mode and updates when another tool or System Settings changes it.</li>
+                <li><strong>Native menu controls</strong> — right-click opens menus to set a mode or forget an app-specific preference.</li>
                 <li><strong>No extra permissions</strong> — the app does not open System Settings or request Accessibility or Automation access.</li>
             </ul>
         </section>
 
         <section id="install" class="section">
             <div class="section-head">
-                <span class="section-index">03</span>
-                <h2>Getting Started</h2>
+                <span class="section-index">04</span>
+                <h2>Install or Build</h2>
             </div>
-            <p>FunctionToggle requires macOS 13 or later and Xcode Command Line Tools or Xcode, including <code>swiftc</code>, <code>iconutil</code>, and <code>codesign</code>. From the project directory, build and launch with:</p>
+            <p>FunctionToggle 1.0 is available as a Homebrew cask. Install it with:</p>
+<pre><code>brew tap kdekorte/functiontoggle https://github.com/kdekorte/FunctionToggle
+brew trust --cask kdekorte/functiontoggle/functiontoggle
+brew install --cask kdekorte/functiontoggle/functiontoggle</code></pre>
+            <p>To build from source, use macOS 13 or later and Xcode Command Line Tools or Xcode, including <code>swiftc</code>, <code>iconutil</code>, and <code>codesign</code>:</p>
 <pre><code>make       # Build FunctionToggle.app
 make run   # Build if needed, then open the app</code></pre>
-            <p>The build creates <code>build/FunctionToggle.app</code> and applies an ad-hoc code signature. The app is not Developer ID signed or notarized. After rebuilding while it is open, quit the existing app and open the rebuilt bundle.</p>
+            <p>The source build creates <code>build/FunctionToggle.app</code> and applies an ad-hoc code signature. The app is not Developer ID signed or notarized. After rebuilding while it is open, quit the existing app and open the rebuilt bundle.</p>
         </section>
 
         <section id="notes" class="section">
             <div class="section-head">
-                <span class="section-index">04</span>
+                <span class="section-index">05</span>
                 <h2>Implementation Notes</h2>
             </div>
-            <p>To change the active mode, FunctionToggle reads and updates the live HID function-key setting, verifies the new value, saves the corresponding preference, and posts the function-key change notification. Its separate diagnostic tools can compare saved and live mode or observe F-key events.</p>
+            <p>FunctionToggle watches for app activation and applies explicit per-app overrides by bundle identifier; apps without an override use the default. It reads and updates the live HID function-key setting only when needed, verifies the result, and restores the default on normal quit when an override is active. Its separate diagnostic tools can compare saved and live mode or observe F-key events.</p>
             <p>The live IOKit parameter API is deprecated, and the preference and notification interfaces used here are undocumented integration points. Behavior may vary across future macOS releases, keyboard models, or managed-device policies.</p>
         </section>
     </main>
